@@ -2,14 +2,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PROJECTS, TEXT, type Lang } from '@/lib/content';
 import type { Site } from '@/lib/site';
-import About from './About';
 import Beyond from './Beyond';
+import Cabinet from './Cabinet';
 import Contact from './Contact';
 import Experience from './Experience';
 import Header from './Header';
 import ProjectDialog from './ProjectDialog';
 import Stage from './Stage';
-import Toolbox from './Toolbox';
 
 const projectInAddress = () => PROJECTS.findIndex(d => `#${d.id}` === location.hash);
 
@@ -80,14 +79,14 @@ export default function Portfolio() {
         {lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}
       </a>
       <canvas id="c" aria-hidden />
+      <canvas id="star" aria-hidden />
       <Header t={t} lang={lang} inert={open >= 0} onLang={toggle} onGo={id => site.current?.toSection(id)} />
       <main id="top" inert={open >= 0}>
         <Stage t={t} />
         <div id="paper">
-          <About t={t} />
-          <Toolbox t={t} onDrawer={i => site.current?.toDrawer(i)} />
+          <Cabinet t={t} onDrawer={i => site.current?.toDrawer(i)} />
           <Experience t={t} />
-          <Beyond t={t} />
+          <Beyond t={t} onPanel={i => site.current?.toPanel(i)} />
         </div>
         <Contact t={t} />
       </main>

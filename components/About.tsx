@@ -12,26 +12,23 @@ const Words = ({ text }: { text: string }) =>
 
 export default function About({ t }: { t: Copy }) {
   return (
-    <section id="hakkimda">
-      <div className="pin">
-        <canvas id="desk" aria-hidden />
-        <h2>{t.h[0]}</h2>
-        <div id="me">
-          {t.me.map(([big, text], i) => (
-            <div key={i}>
-              {text && (
-                <p>
-                  <Words text={text} />
-                </p>
-              )}
-              {big && (
-                <h3>
-                  <Words text={big} />
-                </h3>
-              )}
-            </div>
-          ))}
-        </div>
+    <section id="about">
+      <h2>{t.h[0]}</h2>
+      <div id="me">
+        {t.me.map(([big, text], i) => (
+          <div key={i}>
+            {text && (
+              <p>
+                <Words text={text} />
+              </p>
+            )}
+            {big && (
+              <h3>
+                <Words text={big} />
+              </h3>
+            )}
+          </div>
+        ))}
       </div>
     </section>
   );

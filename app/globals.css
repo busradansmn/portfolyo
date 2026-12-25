@@ -319,9 +319,17 @@ body.g #stage {
     sans-serif;
   letter-spacing: -0.02em;
 }
-#hakkimda {
-  height: 560vh;
+#scene {
+  position: relative;
+  height: 1140vh;
   margin-top: 26vh;
+}
+.mark {
+  position: absolute;
+  top: 0;
+}
+#araclar {
+  top: 550vh;
 }
 #desk {
   position: absolute;
@@ -329,19 +337,52 @@ body.g #stage {
   width: 100%;
   height: 100%;
 }
-#hakkimda .pin::after {
+#screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 420px;
+  height: 885px;
+  max-width: none;
+  transform-origin: 0 0;
+  border-radius: 52px;
+  opacity: 0;
+  visibility: hidden;
+}
+#scene .pin::before,
+#scene .pin::after {
   content: '';
   position: absolute;
+  z-index: 1;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(#0c0c0b, #0c0c0b00 24%, #0c0c0b00 84%, #0c0c0b), linear-gradient(90deg, #0c0c0b 24%, #0c0c0b00 60%);
 }
-#hakkimda h2 {
+#scene .pin::before {
+  opacity: var(--ab, 1);
+  background: linear-gradient(90deg, #0c0c0b 24%, #0c0c0b00 60%);
+}
+#scene .pin::after {
+  background: linear-gradient(#0c0c0b, #0c0c0b00 22%, #0c0c0b00 82%, #0c0c0b), linear-gradient(90deg, #0c0c0be0, #0c0c0b00 44%);
+}
+#scene section {
   position: absolute;
+  inset: 0;
   z-index: 2;
+  pointer-events: none;
+}
+#scene h2 {
+  position: absolute;
   left: var(--g);
   top: 15vh;
+}
+#about h2 {
   color: var(--dim);
+}
+#tools {
+  opacity: 0;
+}
+#tools button {
+  pointer-events: auto;
 }
 #me {
   position: absolute;
@@ -385,17 +426,6 @@ body.g #stage {
 #me span.on {
   opacity: 1;
 }
-#beyond > div {
-  opacity: 0;
-  transform: translateY(40px);
-  transition:
-    opacity 0.9s,
-    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-#beyond > .in {
-  opacity: 1;
-  transform: none;
-}
 
 .pin {
   position: sticky;
@@ -403,28 +433,6 @@ body.g #stage {
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-}
-#araclar {
-  height: 640vh;
-}
-#drawers {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-#araclar .pin::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(#0c0c0b, #0c0c0b00 22%, #0c0c0b00 80%, #0c0c0b), linear-gradient(90deg, #0c0c0be0, #0c0c0b00 46%);
-}
-#araclar h2 {
-  position: absolute;
-  z-index: 2;
-  left: var(--g);
-  top: 15vh;
 }
 #kit {
   position: absolute;
@@ -560,47 +568,78 @@ body.g #stage {
 }
 
 #kodun-otesi {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(24px, 6vw, 110px);
-  align-items: end;
-  max-width: 1500px;
-  margin: auto;
-  padding: 24vh var(--g) 14vh;
+  height: 360vh;
 }
-.fig {
-  position: relative;
+#kodun-otesi .pin {
   display: flex;
-  justify-content: center;
-}
-.fig::before {
-  content: '';
-  position: absolute;
-  inset: 4% -12% 0;
-  background: radial-gradient(closest-side, #4b554766, #0c0c0b00);
-}
-.fig img {
-  position: relative;
-  height: min(78vh, 760px);
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  filter: saturate(0.8) brightness(0.9);
-  -webkit-mask: linear-gradient(#000 88%, #0000);
-  mask: linear-gradient(#000 88%, #0000);
+  flex-direction: column;
+  gap: 4vh;
+  padding: 14vh var(--g) 5vh;
 }
 #beyond {
-  margin-top: 6vh;
+  flex: 1;
+  display: flex;
+  gap: clamp(8px, 1vw, 16px);
+  min-height: 0;
 }
-#beyond > div {
-  border-top: 1px solid var(--line);
-  padding: 26px 0 30px;
+#beyond button {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  flex: var(--w, 1) 1 0;
+  min-width: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: #111;
 }
-#beyond p {
-  margin-top: 10px;
-  max-width: 33em;
-  color: #cbc7bd;
+#beyond button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+#beyond img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: max(100%, 56vw);
+  object-fit: cover;
+  object-position: 50% 14%;
+  transform: translateX(-50%) scale(calc(1.08 - 0.08 * var(--a, 0)));
+  filter: saturate(calc(0.25 + 0.75 * var(--a, 0))) brightness(calc(0.42 + 0.62 * var(--a, 0)));
+}
+#beyond span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 26vh clamp(16px, 2vw, 34px) clamp(16px, 2.4vw, 32px);
+  background: linear-gradient(#0c0c0b00, #0c0c0bd9);
+}
+#beyond strong {
+  display: block;
+  font:
+    500 clamp(20px, 2.3vw, 37px)/1.15 Syne,
+    sans-serif;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+#beyond small {
+  display: block;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.5;
+  width: min(34em, 46vw);
+  height: 0;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.4s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#beyond .on small {
+  height: 4.9em;
+  padding-top: 12px;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.12s;
 }
 #iletisim {
   position: relative;
@@ -793,14 +832,16 @@ body.g #stage {
     -webkit-mask: linear-gradient(#000 50%, #0002 76%, #0000 90%);
     mask: linear-gradient(#000 50%, #0002 76%, #0000 90%);
   }
-  #case .top,
-  #kodun-otesi {
+  #case .top {
     grid-template-columns: minmax(0, 1fr);
   }
-  #hakkimda .pin::after {
-    background: linear-gradient(#0c0c0b 9%, #0c0c0b00 24%);
+  #scene .pin::before {
+    display: none;
   }
-  #hakkimda h2 {
+  #scene .pin::after {
+    background: linear-gradient(#0c0c0b 9%, #0c0c0b00 22%);
+  }
+  #scene h2 {
     top: 84px;
     font-size: 25px;
   }
@@ -825,17 +866,6 @@ body.g #stage {
   #me p + h3 {
     font-size: 31px;
     margin-top: 16px;
-  }
-  #drawers {
-    height: 47%;
-    top: 15%;
-    bottom: auto;
-  }
-  #araclar .pin::after {
-    background: none;
-  }
-  #araclar h2 {
-    top: 92px;
   }
   #kit {
     width: auto;
@@ -873,14 +903,28 @@ body.g #stage {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
   }
-  #kodun-otesi {
-    padding-block: 16vh 8vh;
+  #kodun-otesi .pin {
+    padding: 84px var(--g) 20px;
+    gap: 20px;
   }
-  .fig img {
-    height: 56vh;
+  #beyond {
+    flex-direction: column;
   }
-  .fig {
-    order: 2;
+  #beyond img {
+    object-position: 50% 50%;
+    width: 100%;
+    height: max(100%, 52vh);
+    top: 50%;
+    transform: translate(-50%, -50%) scale(calc(1.08 - 0.08 * var(--a, 0)));
+  }
+  #beyond span {
+    padding-top: 80px;
+  }
+  #beyond small {
+    width: auto;
+  }
+  #beyond .on small {
+    height: 6.4em;
   }
   #iletisim h2 {
     font-size: 11.6vw;
@@ -908,4 +952,16 @@ body.g #stage {
     animation: none !important;
     transition: none !important;
   }
+}
+#star {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+body.star,
+body.star * {
+  cursor: none !important;
 }

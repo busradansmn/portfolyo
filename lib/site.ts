@@ -6,6 +6,7 @@ import { createScenes } from './scenes';
 export interface Site {
   goTo(project: number): void;
   toDrawer(i: number): void;
+  toPanel(i: number): void;
   toSection(id: string): void;
   dispose(): void;
 }
@@ -27,12 +28,15 @@ export function startSite(options: { lang: () => Lang; isOpen: () => boolean; st
   return {
     goTo: gallery.goTo,
     toDrawer: i => to(scenes.toolY(i)),
+    toPanel: i => to(scenes.beyondY(i)),
     toSection(id) {
       if (id === 'projeler') return gallery.goTo(0);
       if (id === 'top') return to(0);
+      if (id === 'araclar') return to(scenes.toolY(0));
       if (id === 'deneyim') return to(scenes.yearY(0));
+      if (id === 'kodun-otesi') return to(scenes.beyondY(0));
       const y = $(`#${id}`).getBoundingClientRect().top + scrollY;
-      to(y + innerHeight * (id === 'iletisim' ? 1.1 : id === 'hakkimda' ? 0.3 : 0));
+      to(y + innerHeight * (id === 'iletisim' ? 1.1 : id === 'hakkimda' ? 0.2 : 0));
     },
     dispose: () => stop.abort()
   };

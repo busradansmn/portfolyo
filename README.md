@@ -49,12 +49,14 @@ Vercel'de projeni aç, **Domains** bölümünden alan adını ekle ve gösterdi�
 
 Bir ekran görüntüsünü değiştirmek için yeni resmi aynı adla koyabilirsin, ama eski ziyaretçiler bir gün eskisini görebilir. Yeni bir adla koyup `lib/content.ts` içindeki `shots` listesini güncellemek daha iyidir.
 
-Çekmecelerdeki plakaların yazısı görselin içindedir (`t00.webp` – `t45.webp`), kodla değişmez.
+Dolap sahnesi 88 karelik bir dizidir (`s000.webp` – `s087.webp`). Çekmecelerdeki plakaların yazısı bu görsellerin içindedir, kodla değişmez. Telefonun ekranı ayrı bir görseldir: `home.webp`.
 
 ## Klasörler
 
 - `components/`: sayfanın bölümleri (React)
 - `lib/gallery.ts`: proje galerisi (Three.js)
 - `lib/character.ts`: girişteki karakter ve göz takibi
-- `lib/scenes.ts`: masa, çekmeceler ve yıllar
+- `lib/star.ts`: ilk ekrandaki yıldız imleç
+- `lib/scenes.ts`: dolap (Hakkımda ve araç kutusu), yıllar, kodun ötesi
+- `lib/pose.json`: her karede telefon ekranının yeri
 - `lib/kit.ts`: kaydırma ve imleç takibi

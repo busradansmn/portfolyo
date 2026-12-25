@@ -1,6 +1,7 @@
 import { LinearFilter, Mesh, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, Texture, Vector2, WebGLRenderer } from 'three';
 import { PROJECTS, TEXT, type Lang } from './content';
 import { createCharacter } from './character';
+import { createStar } from './star';
 import { $, clamp, ease, loadImage, mix, seg, src, type Kit } from './kit';
 
 // Galeri: isim ikiye ayrılır, beş proje bir eğri üzerinde geçer, sonunda resimler bir duvara dönüşür.
@@ -22,7 +23,8 @@ interface Options {
 export function createGallery(kit: Kit, { lang, isOpen, signal }: Options) {
   const { S, yOf } = kit;
   const canvas = $<HTMLCanvasElement>('#c'),
-    character = createCharacter();
+    character = createCharacter(),
+    star = createStar(S, isOpen, signal);
   // WebGL yoksa resimler çizilmez ama yazılar ve proje sayfaları çalışır.
   let R: WebGLRenderer | undefined;
   try {
@@ -180,6 +182,7 @@ export function createGallery(kit: Kit, { lang, isOpen, signal }: Options) {
     if (it > 0.55) hello.classList.add('go');
     character(s, ease(clamp((it - 0.1) / 1.8)), W, H, small);
     root.style.setProperty('--h', `${seg(p, 0.12, 0.18)}`);
+    star(1 - seg(h0, 0.55, 0.95));
     if (lit > 0.004 && R) {
       const h1 = vh * (small ? 0.56 : 0.7),
         gh = vh * 0.52,
